@@ -1,0 +1,92 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="WepASPProject.Site" %>
+
+<!DOCTYPE html>
+<html>
+<head runat="server">
+    <title></title>
+    <link href="~/css/styles.css" rel="stylesheet" type="text/css" />
+    <asp:ContentPlaceHolder ID="head" runat="server"></asp:ContentPlaceHolder>
+</head>
+
+<body class="body">
+    <form id="form1" runat="server">
+        <asp:ScriptManager ID="ScriptManager1" runat="server" />
+
+        <div class="page-wrapper">
+            <header class="main-header">
+                <div class="header-content">
+                    <div id="LogoZone">
+                        <h1 class="userTitle" id="userTitle" runat="server">Proiect ASP .NET SALARIZARE
+                        </h1>
+                    </div>
+
+                    <div id="HeaderZone" class="header-right">
+                        <asp:UpdatePanel ID="UpdatePanelClock" runat="server">
+                            <ContentTemplate>
+                                <asp:Label ID="lblClock" runat="server" CssClass="clock-label"></asp:Label>
+                                <asp:Timer ID="TimerClock" runat="server" Interval="1000" OnTick="TimerClock_Tick" />
+                            </ContentTemplate>
+                        </asp:UpdatePanel>
+
+                        <asp:UpdatePanel ID="UpdatePanelAds" runat="server">
+                            <ContentTemplate>
+                                <div class="ads-container">
+                                    <asp:Image ID="Image1" runat="server" CssClass="ad-image"
+                                        ImageUrl="~/Images/your-image-1.jpg" />
+
+                                    <asp:Image ID="Image0" runat="server" CssClass="ad-image bordered"
+                                        ImageUrl="~/Images/your-image-2.jpg" />
+                                </div>
+                                <asp:Timer ID="TimerAds" runat="server" Interval="5000" OnTick="TimerAds_Tick" />
+                            </ContentTemplate>
+                        </asp:UpdatePanel>
+                    </div>
+                </div>
+            </header>
+
+            <nav class="royal-nav">
+                <div class="nav-container">
+                    <div class="nav-left">
+                        <asp:Button ID="Button1" runat="server" Text="HOME" CssClass="nav-link-btn" OnClick="Button1_Click" />
+
+                        <asp:Menu ID="Menu1" runat="server" Orientation="Horizontal" StaticEnableDefaultPopOutImage="false">
+                            <Items>
+                                <asp:MenuItem Text="INTRODUCERE DATE" Selectable="false">
+                                    <asp:MenuItem Text="Actualizare date" NavigateUrl="~/Content/Actualizare.aspx" />
+                                    <asp:MenuItem Text="Adaugare angajati" NavigateUrl="~/Content/Adaugare.aspx" />
+                                    <asp:MenuItem Text="Stergere angajati" NavigateUrl="~/Content/Stergere.aspx" />
+                                </asp:MenuItem>
+                            </Items>
+                            <StaticMenuItemStyle CssClass="menu-item" />
+                            <DynamicMenuStyle CssClass="dropdown-menu" />
+                            <DynamicMenuItemStyle CssClass="dropdown-item" />
+                        </asp:Menu>
+
+                        <asp:Menu ID="Menu2" runat="server" Orientation="Horizontal" StaticEnableDefaultPopOutImage="false">
+                            <Items>
+                                <asp:MenuItem Text="TIPARIRE">
+                                    <asp:MenuItem Text="Stat plata" NavigateUrl="~/Content/StatPlata.aspx" />
+                                    <asp:MenuItem Text="Fluturasi" NavigateUrl="~/Content/Fluturasi.aspx" />
+                                </asp:MenuItem>
+                            </Items>
+                            <StaticMenuItemStyle CssClass="menu-item" />
+                            <DynamicMenuStyle CssClass="dropdown-menu" />
+                            <DynamicMenuItemStyle CssClass="dropdown-item" />
+                        </asp:Menu>
+                    </div>
+
+                    <div class="nav-right">
+                        <asp:Button ID="Button3" runat="server" Text="Setări Procente" CssClass="navButton procente" OnClick="Button3_Click" />
+                    </div>
+                </div>
+            </nav>
+
+            <main class="main-content">
+                <div class="content-card">
+                    <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server" />
+                </div>
+            </main>
+        </div>
+    </form>
+</body>
+</html>
